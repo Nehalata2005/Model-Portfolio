@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>PORTFOLIO.model</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body,
+      html {
+        height: 100%;
+        font-family: 'Arial', sans-serif;
+        scroll-behavior: smooth;
+      }
+
+      header {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100%;
+        height: 70px;
+        padding: 1rem 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: rgba(115, 115, 115, 0.15) !important;
+        z-index: 9999;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .logo {
+        font-weight: bold;
+        font-size: 26px;
+        color: rgb(255, 255, 255);
+      }
+
+      nav {
+        display: flex;
+        gap: 30px;
+        align-items: center;
+      }
+
+      nav a {
+        color: rgb(255, 255, 255);
+        text-decoration: none;
+        font-size: 20px;
+        font-weight: 500;
+        transition: color 0.3s;
+        cursor: pointer;
+      }
+
+      nav a:hover {
+        color: #ffffff;
+        text-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+      }
+      
+      .hamburger {
+        display: none;
+        font-size: 24px;
+        color: white;
+        cursor: pointer;
+      }
+
+      .container {
+        display: flex;
+        height: 100vh;
+        margin-top: 0;
+        gap: 6px;
+        background-color: rgb(0, 0, 0);
+        padding: 10px;
+      }
+
+
+      .container div {
+        flex: 1;
+        background-size: cover;
+        background-position: center;
+      }
+
+      .section-divider {
+        height: 2px;
+        background-color: rgb(0, 0, 0);
+        width: 100%;
+      }
+
+      .bio-section {
+        padding: 80px 60px;
+        text-align: center;
+        font-family: 'Georgia', serif;
+        position: relative;
+        height: 100vh;
+        background-image: url('https://i.pinimg.com/1200x/76/df/05/76df05f9b1e48eb57f418e5474ad0118.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        display: flex;
+        align-items: flex-end;
+        justify-content: flex-start;
+        padding: 40px;
+      }
+
+
+      .bio-content-box {
+        background-color: white;
+        padding: 40px;
+        max-width: 500px;
+        border-radius: 5px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .bio-content-box h1 {
+        font-size: 32px;
+        font-family: 'Georgia', serif;
+        margin-bottom: 20px;
+      }
+
+      .bio-content-box p {
+        font-size: 18px;
+        line-height: 1.6;
+        color: #333;
+        font-family: 'Georgia', serif;
+      }
+
+      .work-section {
+        background-color: rgb(0, 0, 0);
+        padding: 60px 40px;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .work-gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 20px;
+        width: 100%;
+        max-width: 1200px;
+      }
+
+      .work-gallery img {
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+        border-radius: 0px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .measurements-section {
+        display: flex;
+        height: auto;
+        width: 100%;
+        flex-direction: column;
+      }
+
+      .media-container {
+        flex: 1;
+        height: 50vh;
+        overflow: hidden;
+      }
+
+      .media-container img,
+      .media-container video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+
+      .measurements-details {
+        flex: 1;
+        background-color: #000000;
+        color: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 40px;
+        font-family: 'Georgia', serif;
+      }
+
+      .measurements-details h1 {
+        font-size: 28px;
+        text-align: center;
+        margin-bottom: 50px;
+        font-weight: normal;
+        letter-spacing: 1px;
+      }
+
+      .measurements-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        text-align: center;
+        font-size: 16px;
+        line-height: 1.6;
+      }
+
+      h1 {
+        text-align: center;
+        padding: 30px 0;
+        font-size: 28px;
+        letter-spacing: 2px;
+        background-color: black;
+        color: #ffffff;
+        font-family: 'Georgia', serif;
+      }
+
+      .contact-container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background-color: black;
+        align-items: center;
+        gap: 30px;
+        padding: 40px;
+        text-align: center;
+      }
+
+      .contact-container img {
+        max-width: 80%;
+        height: auto;
+        border: none;
+      }
+
+      form {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 400px;
+      }
+
+      form label {
+        font-size: 14px;
+        margin: 10px 0 5px;
+        color: #ffffff;
+      }
+
+      form input,
+      form textarea {
+        width: 100%;
+        padding: 8px 10px;
+        border-radius: 6px;
+        border: none;
+        margin-bottom: 15px;
+        font-size: 14px;
+      }
+
+      form textarea {
+        min-height: 100px;
+        resize: none;
+      }
+
+      form button {
+        align-self: center;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 6px;
+        background-color: white;
+        color: black;
+        cursor: pointer;
+        font-weight: bold;
+      }
+
+      form button:hover {
+        background-color: #ddd;
+      }
+
+      .img1 {
+        background-image: url('https://i.pinimg.com/736x/66/1d/8d/661d8dbe0a94f3f31a36cd983910604c.jpg');
+      }
+
+      .img3 {
+        background-image: url('https://i.pinimg.com/1200x/14/98/a5/1498a5dc59c16323480bc7031e5dd56e.jpg');
+      }
+
+      section {
+        height: auto;
+        min-height: 100vh;
+        padding-top: 70px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 40px;
+        font-weight: bold;
+        flex-direction: column;
+      }
+      
+      @media (max-width: 768px) {
+        nav {
+            display: none;
+            flex-direction: column;
+            position: absolute;
+            top: 70px;
+            left: 0;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+        }
+        
+        nav.active {
+            display: flex;
+        }
+
+        .hamburger {
+            display: block;
+        }
+        
+        .container {
+            flex-direction: column;
+        }
+        
+        .bio-section {
+            padding: 40px 20px;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .bio-content-box {
+            max-width: 100%;
+            padding: 20px;
+        }
+        
+        .work-gallery {
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 10px;
+        }
+        
+        .measurements-section {
+            flex-direction: column;
+        }
+        
+        .measurements-details {
+            padding: 20px;
+        }
+        
+        .measurements-grid {
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+        
+        .contact-container {
+            padding: 20px;
+        }
+      }
+      
+    </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">PORTFOLIO</div>
+    <div class="hamburger">&#9776;</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#bio">Bio</a>
+      <a href="#work">Work</a>
+      <a href="#measurements">Measurements</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+
+
+  <div id="home" class="container">
+    <div class="img1"></div>
+    <!-- <div class="img2"></div> -->
+    <div class="img3"></div>
+    <!-- <div class="img4"></div> -->
+
+  </div>
+
+  <div class="section-divider"></div>
+
+
+
+  <div id="bio" class="bio-section">
+    <!-- <img src="https://images.unsplash.com/photo-1503342452485-86f4eea2675e?auto=format&fit=crop&w=1950&q=80" class="bio-bg-img" alt="Background Bio Image" /> -->
+    <div class="bio-content-box">
+      <h1>I'M OZGE, FASHION AND FILM MODEL</h1>
+      <p>
+        BROWNIE TOOTSIE ROLL COTTON CANDY COTTON CANDY CANDY CANES SESAME SNAPS PASTRY CANDY CANES LICORICE CHOCOLATE
+        SWEET PUDDING CUPCAKE.
+        DESSERT TART CHOCOLATE CAKE DESSERT MARZIPAN CUPCAKE APPLE PIE CHEESECAKE DRAGÉE PIE.
+      </p>
+    </div>
+  </div>
+
+
+  <div id="work" class="work-section">
+    <div class="work-gallery">
+      <img src="https://i.pinimg.com/1200x/5d/a2/a3/5da2a3d783dfac2148c0dd3b5e39ac92.jpg" alt="Work 1" />
+      <img src="https://i.pinimg.com/1200x/2f/1c/19/2f1c19d73025eb14edae23c19c89bb21.jpg" alt="Work 2" />
+      <img src="https://i.pinimg.com/1200x/90/9c/27/909c27bdc9fd99c31c20c4668bb21a77.jpg" alt="Work 3" />
+      <img src="https://i.pinimg.com/1200x/74/37/de/7437de99b8eb5cbb8bad99fae41de85d.jpg" alt="Work 4" />
+      <img src="https://i.pinimg.com/736x/6a/5a/44/6a5a44bcb841dcf91dc27612380ffb67.jpg" alt="Work 5" />
+      <img src="https://i.pinimg.com/1200x/73/6c/3e/736c3e23a435004bf87296004b8b07e9.jpg" alt="Work 6" />
+      <img src="https://i.pinimg.com/1200x/61/e9/55/61e955656d8e5be327279c172c4f4cb3.jpg" alt="Work 7" />
+      <img src="https://i.pinimg.com/1200x/c1/1b/52/c11b52d14f26abfcbfb5a70bb0d90fd8.jpg" alt="Work 8" />
+      <!-- <img src="https://i.pinimg.com/736x/34/c6/e1/34c6e1d1059b0050858359a04be791c8.jpg" alt="Work 9" />
+      <img src="https://i.pinimg.com/1200x/0d/c0/dd/0dc0dd0e6050b8680171a4b85483ddb1.jpg" alt="Work 10" /> -->
+    </div>
+  </div>
+
+
+
+  <div id="measurements" class="measurements-section">
+    <div class="media-container">
+      <video autoplay muted loop playsinline>
+        <source
+          src="https://res.cloudinary.com/do3oner7b/video/upload/v1753643571/Introduction_Video_For_MODELS_ACTORS_Inega_Models_model_actor_introductionvideo_-_Jahanvi_Pandey_720p_h264_youtube_i0j6aa.mp4"
+          type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+    <div class="measurements-details">
+      <h1>HI, I'M OZGE GOES HERE</h1>
+      <div class="measurements-grid">
+        <div><strong>HEIGHT</strong><br>5' 10”</div>
+        <div><strong>WEIGHT</strong><br>140</div>
+        <div><strong>EYES</strong><br>BROWN</div>
+        <div><strong>WAIST</strong><br>25”</div>
+        <div><strong>INSEAM</strong><br>32”</div>
+        <div><strong>HAIR</strong><br>BROWN</div>
+      </div>
+    </div>
+  </div>
+
+  <h1>CONTACT</h1>
+  <div id="contact" class="contact-container">
+    
+    <img src="https://i.pinimg.com/736x/34/c6/e1/34c6e1d1059b0050858359a04be791c8.jpg" alt="Contact Image">
+
+
+    <form>
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name">
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email">
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message"></textarea>
+
+      <button type="submit">Send</button>
+    </form>
+
+    <!-- <div class="social-icons">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-linkedin"></i></a>
+        <a href="#"><i class="fas fa-envelope"></i></a>
+      </div> -->
+
+  </div>
+
+
+
+
+
+
+
+
+
+  <script>
+    // Add "Home" scroll behavior
+    document.querySelector('a[href="#"]').addEventListener('click', function (e) {
+      e.preventDefault();
+      document.getElementById('home').scrollIntoView({ behavior: 'smooth' });
+    });
+  </script>
+</body>
+
+</html>
